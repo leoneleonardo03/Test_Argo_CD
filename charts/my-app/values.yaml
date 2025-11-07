@@ -1,14 +1,41 @@
+# Numero di repliche del pod
 replicaCount: 1
 
+# Configurazione dell'immagine container
 image:
-  repository: nginx
-  tag: "1.27"
-  pullPolicy: IfNotPresent
+  repository: nginx           # Immagine da usare
+  tag: "1.27"                 # Versione (usa sempre tag stabili, mai 'latest')
+  pullPolicy: IfNotPresent    # Scarica l'immagine solo se non presente localmente
 
+# Configurazione del servizio Kubernetes
 service:
-  type: NodePort
+  type: NodePort              # Espone il servizio su una porta del nodo
+  port: 80                    # Porta esposta internamente dal pod
+  nodePort: 32090             # Porta sul nodo (raggiungibile da browser)
+  targetPort: 80              # Porta del container a cui inoltrare il traffico
 
+# Configurazione dell’ingress (disattivato per ora)
 ingress:
-  enabled: false
+  enabled: false              # Imposta a true se vuoi usare un ingress controller
+  className: ""
+  annotations: {}
+  hosts:
+    - host: myapp.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []                     # Es. - secretName: myapp-tls
 
-resources: {}
+# Risorse per limitare CPU/memoria (facoltativo)
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+# Configurazione opzionale per pod
+nodeSelector: {}
+tolerations: []
+affinity: {}
